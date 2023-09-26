@@ -1,0 +1,38 @@
+# Application
+web/site/plugins/*
+web/site/mu-plugins/*/
+web/site/upgrade
+web/site/uploads/*
+!web/site/uploads/.gitkeep
+web/site/cache/*
+
+# WordPress
+web/wp
+web/.htaccess
+
+# Logs
+*.log
+
+# Dotenv
+.env
+.env.*
+!.env.example
+
+# Composer
+/vendor
+
+# WP-CLI
+wp-cli.local.yml
+
+# IDEs
+/.idea/
+/.vscode/
+
+# Sage Theme
+/node_modules
+/public
+.budfiles
+npm-debug.log
+yarn-error.log
+/web/site/themes/dylan-baker.software/node_modules/
+/web/site/plugins/soil/
