@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9177ef6409a6747b843fe6154628b907",
+    "content-hash": "7a55694b4b81b195afcabfcdb0bab523",
     "packages": [
         {
             "name": "brick/math",
@@ -305,15 +305,6 @@
                 "url": "https://dylan-baker.software/advanced-custom-fields-pro.zip"
             },
             "type": "wordpress-plugin"
-        },
-        {
-            "name": "dylan-baker/sage",
-            "version": "10.6.0",
-            "dist": {
-                "type": "zip",
-                "url": "https://dylan-baker.software/sage.zip"
-            },
-            "type": "wordpress-theme"
         },
         {
             "name": "fruitcake/php-cors",

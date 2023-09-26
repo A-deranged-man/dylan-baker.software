@@ -16,18 +16,6 @@
       }
     },
     {
-      "type": "package",
-      "package": {
-        "name": "dylan-baker/sage",
-        "version": "10.6.0",
-        "type": "wordpress-theme",
-        "dist": {
-          "type": "zip",
-          "url": "https://dylan-baker.software/sage.zip"
-        }
-      }
-    },
-    {
       "type": "composer",
       "url": "https://wpackagist.org"
     }
@@ -44,7 +32,6 @@
     "roots/wp-config": "1.0.0",
     "roots/wp-password-bcrypt": "1.1.0",
     "roots/soil": "*",
-    "dylan-baker/sage": "*",
     "dylan-baker/advanced-custom-fields-pro": "*",
     "wpackagist-plugin/disable-comments": "^2.2",
     "wpackagist-plugin/duplicate-post": "^4.1",
