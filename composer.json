@@ -1,71 +1,125 @@
 {
-  "name": "dylan-baker/dylan-baker.software",
-  "type": "project",
-  "description": "My personal website, based off Acorn, Bedrock, Sage and Soil from roots.io",
-  "repositories": [
-    {
-      "type": "package",
-      "package": {
-        "name": "dylan-baker/advanced-custom-fields-pro",
-        "version": "6.2.0",
-        "type": "wordpress-plugin",
-        "dist": {
-          "type": "zip",
-          "url": "https://dylan-baker.software/advanced-custom-fields-pro.zip"
+    "name": "roots/bedrock",
+    "type": "project",
+    "license": "MIT",
+    "description": "WordPress boilerplate with Composer, easier configuration, and an improved folder structure",
+    "homepage": "https://roots.io/bedrock/",
+    "authors": [
+        {
+            "name": "Scott Walkinshaw",
+            "email": "scott.walkinshaw@gmail.com",
+            "homepage": "https://github.com/swalkinshaw"
+        },
+        {
+            "name": "Ben Word",
+            "email": "ben@benword.com",
+            "homepage": "https://github.com/retlehs"
         }
-      }
-    },
-    {
-      "type": "composer",
-      "url": "https://wpackagist.org"
-    }
-  ],
-  "require": {
-    "php": "^8.0",
-    "composer/installers": "^2.2",
-    "vlucas/phpdotenv": "^5.5",
-    "oscarotero/env": "^2.1",
-    "roots/acorn": "*",
-    "roots/bedrock-autoloader": "^1.0",
-    "roots/bedrock-disallow-indexing": "^2.0",
-    "roots/wordpress": "6.3.1",
-    "roots/wp-config": "1.0.0",
-    "roots/wp-password-bcrypt": "1.1.0",
-    "roots/soil": "*",
-    "dylan-baker/advanced-custom-fields-pro": "*",
-    "wpackagist-plugin/disable-comments": "^2.2",
-    "wpackagist-plugin/duplicate-post": "^4.1",
-    "wpackagist-plugin/wordfence": "*",
-    "wpackagist-plugin/wordpress-seo": "*"
-  },
-  "require-dev": {
-    "squizlabs/php_codesniffer": "^3.7.1",
-    "roave/security-advisories": "dev-latest"
-  },
-  "config": {
-    "optimize-autoloader": true,
-    "preferred-install": "dist",
-    "allow-plugins": {
-      "composer/installers": true,
-      "roots/wordpress-core-installer": true
-    }
-  },
-  "minimum-stability": "dev",
-  "prefer-stable": true,
-  "extra": {
-    "installer-paths": {
-      "web/site/mu-plugins/{$name}/": ["type:wordpress-muplugin"],
-      "web/site/plugins/{$name}/": ["type:wordpress-plugin"],
-      "web/site/themes/{$name}/": ["type:wordpress-theme"]
-    },
-    "wordpress-install-dir": "web/wp"
-  },
-  "scripts": {
-    "test": [
-      "phpcs"
     ],
-    "post-autoload-dump": [
-      "Roots\\Acorn\\ComposerScripts::postAutoloadDump"
-    ]
-  }
+    "keywords": [
+        "bedrock",
+        "composer",
+        "roots",
+        "wordpress",
+        "wp",
+        "wp-config"
+    ],
+    "support": {
+        "issues": "https://github.com/roots/bedrock/issues",
+        "forum": "https://discourse.roots.io/category/bedrock"
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://wpackagist.org",
+            "only": [
+                "wpackagist-plugin/*",
+                "wpackagist-theme/*"
+            ]
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        },
+        "files": [
+            "app/helpers.php"
+        ]
+    },
+    "require": {
+        "php": ">=8.1",
+        "blade-ui-kit/blade-heroicons": "^2.2",
+        "blade-ui-kit/blade-icons": "^1.5",
+        "composer/installers": "^2.2",
+        "guzzlehttp/guzzle": "^7.5",
+        "johnbillion/extended-cpts": "^5.0",
+        "log1x/acorn-disable-media-pages": "^1.0",
+        "masterminds/html5": "^2.8",
+        "oscarotero/env": "^2.1",
+        "roots/acorn": "^4.0",
+        "roots/acorn-prettify": "^1.0",
+        "roots/bedrock-autoloader": "^1.0",
+        "roots/bedrock-disallow-indexing": "^2.0",
+        "roots/wordpress": "6.4.3",
+        "roots/wp-config": "1.0.0",
+        "roots/wp-password-bcrypt": "1.1.0",
+        "roots/wp-stage-switcher": "^2.2",
+        "vlucas/phpdotenv": "^5.5",
+        "wpackagist-plugin/safe-svg": "^2.1"
+    },
+    "require-dev": {
+        "johnbillion/query-monitor": "^3.12",
+        "laravel/pint": "^1.4",
+        "pestphp/pest": "^2.0",
+        "phpcompatibility/php-compatibility": "^9.3",
+        "roave/security-advisories": "dev-latest",
+        "spatie/laravel-ignition": "^2.4"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "allow-plugins": {
+            "composer/installers": true,
+            "roots/wordpress-core-installer": true,
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true,
+        "platform": {
+            "php": "8.1.19"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "extra": {
+        "acorn": {
+            "providers": [
+                "App\\Providers\\AssetsServiceProvider",
+                "App\\Providers\\BlocksServiceProvider",
+                "App\\Providers\\ThemeServiceProvider",
+                "App\\Providers\\PostTypesServiceProvider"
+            ]
+        },
+        "installer-paths": {
+            "public/content/mu-plugins/{$name}/": [
+                "type:wordpress-muplugin"
+            ],
+            "public/content/plugins/{$name}/": [
+                "type:wordpress-plugin"
+            ],
+            "public/content/themes/{$name}/": [
+                "type:wordpress-theme"
+            ]
+        },
+        "wordpress-install-dir": "public/wp"
+    },
+    "scripts": {
+        "lint": "pint --test",
+        "lint:fix": "pint",
+        "test": "pest",
+        "post-autoload-dump": [
+            "Roots\\Acorn\\ComposerScripts::postAutoloadDump"
+        ]
+    }
 }

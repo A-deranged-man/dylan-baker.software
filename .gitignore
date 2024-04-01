@@ -1,14 +1,17 @@
 # Application
-web/site/plugins/*
-web/site/mu-plugins/*/
-web/site/upgrade
-web/site/uploads/*
-!web/site/uploads/.gitkeep
-web/site/cache/*
+public/content/plugins/*
+!public/content/plugins/.gitkeep
+public/content/mu-plugins/*/
+!public/content/mu-plugins/editor/
+public/content/upgrade
+public/content/uploads/*
+!public/content/uploads/.gitkeep
+public/content/cache/*
+public/dist/*
 
 # WordPress
-web/wp
-web/.htaccess
+public/wp
+public/.htaccess
 
 # Logs
 *.log
@@ -24,15 +27,15 @@ web/.htaccess
 # WP-CLI
 wp-cli.local.yml
 
-# IDEs
-/.idea/
-/.vscode/
-
-# Sage Theme
-/node_modules
-/public
-.budfiles
+# Node
+node_modules
 npm-debug.log
 yarn-error.log
-/web/site/themes/dylan-baker.software/node_modules/
-/web/site/plugins/soil/
+
+# VS Code
+.vscode/settings.json
+
+# Bud
+storage/bud/*
+
+.idea/
