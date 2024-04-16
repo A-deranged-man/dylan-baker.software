@@ -39,3 +39,5 @@ yarn-error.log
 storage/bud/*
 
 .idea/
+
+public/content/languages/

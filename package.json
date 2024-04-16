@@ -24,9 +24,9 @@
     "@roots/bud-eslint": "6.20.0",
     "@roots/bud-preset-wordpress": "6.20.0",
     "@roots/bud-prettier": "6.20.0",
+    "@roots/bud-sass": "^6.20.0",
     "@roots/bud-stylelint": "6.20.0",
     "@roots/bud-swc": "6.20.0",
-    "@roots/bud-tailwindcss": "6.20.0",
     "@roots/eslint-config": "6.20.0",
     "@roots/sage": "6.20.0",
     "@tailwindcss/forms": "^0.5.3",
@@ -36,7 +36,9 @@
     "typescript": "5.3.3"
   },
   "dependencies": {
+    "@popperjs/core": "^2.11.8",
     "@roots/wordpress-hmr": "6.20.0",
-    "alpinejs": "3.13.5"
+    "alpinejs": "3.13.5",
+    "bootstrap": "^5.3.3"
   }
 }

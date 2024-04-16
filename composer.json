@@ -1,19 +1,14 @@
 {
-    "name": "roots/bedrock",
+    "name": "dylan-baker.software/site",
     "type": "project",
     "license": "MIT",
-    "description": "WordPress boilerplate with Composer, easier configuration, and an improved folder structure",
-    "homepage": "https://roots.io/bedrock/",
+    "description": "Code for my main site repository",
+    "homepage": "https://dylan-baker.software",
     "authors": [
         {
-            "name": "Scott Walkinshaw",
-            "email": "scott.walkinshaw@gmail.com",
-            "homepage": "https://github.com/swalkinshaw"
-        },
-        {
-            "name": "Ben Word",
-            "email": "ben@benword.com",
-            "homepage": "https://github.com/retlehs"
+            "name": "Dylan Baker",
+            "email": "dylan@dylan-baker.software",
+            "homepage": "https://dylan-baker.software"
         }
     ],
     "keywords": [
@@ -24,10 +19,6 @@
         "wp",
         "wp-config"
     ],
-    "support": {
-        "issues": "https://github.com/roots/bedrock/issues",
-        "forum": "https://discourse.roots.io/category/bedrock"
-    },
     "repositories": [
         {
             "type": "composer",
