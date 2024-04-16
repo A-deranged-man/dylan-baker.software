@@ -5,7 +5,7 @@ import type { Bud } from "@roots/bud";
  */
 export default async (bud: Bud) => {
   bud
-    .proxy(`http://radicle.test`)
+    .proxy(`http://dylan-baker.test`)
     .serve(`http://localhost:4000`)
     .watch([bud.path(`resources/views`), bud.path(`app`)])
 
@@ -60,9 +60,6 @@ export default async (bud: Bud) => {
     })
     .setPath(bud.path(`public/dist/theme.json`));
 
-  bud.when(`tailwind` in bud, ({ wpjson }) =>
-    wpjson.useTailwindColors().useTailwindFontFamily().useTailwindFontSize()
-  );
 
   await bud.tapAsync(sourceThemeValues);
 
@@ -85,7 +82,6 @@ export default async (bud: Bud) => {
       stylelint
         .extends([
           `@roots/sage/stylelint-config`,
-          `@roots/bud-tailwindcss/stylelint-config`,
         ])
         .setFix(true)
         .setFailOnWarning(bud.isProduction)
