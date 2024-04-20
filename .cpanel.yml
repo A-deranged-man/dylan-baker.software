@@ -1,4 +1,5 @@
 ---
 deployment:
   tasks:
+    - export DEPLOYPATH=/home/dylanbak/public_html
     - composer update
