@@ -27,6 +27,30 @@
                 "wpackagist-plugin/*",
                 "wpackagist-theme/*"
             ]
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "dylan-baker/advanced-custom-fields-pro",
+                "version": "6.2.9",
+                "type": "wordpress-plugin",
+                "dist": {
+                    "type": "zip",
+                    "url": "https://dylan-baker.software/packagist/advanced-custom-fields-pro.zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "dylan-baker/ui-press-pro",
+                "version": "3.2.09",
+                "type": "wordpress-plugin",
+                "dist": {
+                    "type": "zip",
+                    "url": "https://dylan-baker.software/packagist/uipress-pro.zip"
+                }
+            }
         }
     ],
     "autoload": {
@@ -58,7 +82,8 @@
         "roots/wp-password-bcrypt": "1.1.0",
         "roots/wp-stage-switcher": "^2.2",
         "vlucas/phpdotenv": "^5.5",
-        "wpackagist-plugin/safe-svg": "^2.1"
+        "wpackagist-plugin/safe-svg": "^2.1",
+        "wpackagist-plugin/disable-comments": "*"
     },
     "require-dev": {
         "johnbillion/query-monitor": "^3.12",
