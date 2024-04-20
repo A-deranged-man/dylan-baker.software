@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "153f6a3d5ada39438bdba4fe5e50448b",
+    "content-hash": "49beb636be8d0742ac3acb0c8eb5b47f",
     "packages": [
         {
             "name": "blade-ui-kit/blade-heroicons",
@@ -592,6 +592,24 @@
                 }
             ],
             "time": "2024-02-05T11:56:58+00:00"
+        },
+        {
+            "name": "dylan-baker/advanced-custom-fields-pro",
+            "version": "6.2.9",
+            "dist": {
+                "type": "zip",
+                "url": "https://dylan-baker.software/packagist/advanced-custom-fields-pro.zip"
+            },
+            "type": "wordpress-plugin"
+        },
+        {
+            "name": "dylan-baker/ui-press-pro",
+            "version": "3.2.09",
+            "dist": {
+                "type": "zip",
+                "url": "https://dylan-baker.software/packagist/uipress-pro.zip"
+            },
+            "type": "wordpress-plugin"
         },
         {
             "name": "egulias/email-validator",
@@ -7044,6 +7062,24 @@
             },
             "type": "wordpress-plugin",
             "homepage": "https://wordpress.org/plugins/safe-svg/"
+        },
+        {
+            "name": "wpackagist-plugin/uipress-lite",
+            "version": "3.3.100",
+            "source": {
+                "type": "svn",
+                "url": "https://plugins.svn.wordpress.org/uipress-lite/",
+                "reference": "tags/3.3.100"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://downloads.wordpress.org/plugin/uipress-lite.3.3.100.zip"
+            },
+            "require": {
+                "composer/installers": "^1.0 || ^2.0"
+            },
+            "type": "wordpress-plugin",
+            "homepage": "https://wordpress.org/plugins/uipress-lite/"
         }
     ],
     "packages-dev": [

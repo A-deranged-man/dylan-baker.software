@@ -68,6 +68,8 @@
         "blade-ui-kit/blade-heroicons": "^2.2",
         "blade-ui-kit/blade-icons": "^1.5",
         "composer/installers": "^2.2",
+        "dylan-baker/advanced-custom-fields-pro": "6.2.9",
+        "dylan-baker/ui-press-pro": "3.2.09",
         "guzzlehttp/guzzle": "^7.5",
         "johnbillion/extended-cpts": "^5.0",
         "log1x/acorn-disable-media-pages": "^1.0",
@@ -83,7 +85,8 @@
         "roots/wp-stage-switcher": "^2.2",
         "vlucas/phpdotenv": "^5.5",
         "wpackagist-plugin/safe-svg": "^2.1",
-        "wpackagist-plugin/disable-comments": "*"
+        "wpackagist-plugin/disable-comments": "*",
+        "wpackagist-plugin/uipress-lite":"3.3.100"
     },
     "require-dev": {
         "johnbillion/query-monitor": "^3.12",
