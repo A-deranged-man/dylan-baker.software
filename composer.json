@@ -84,8 +84,9 @@
         "roots/wp-password-bcrypt": "1.1.0",
         "roots/wp-stage-switcher": "^2.2",
         "vlucas/phpdotenv": "^5.5",
-        "wpackagist-plugin/safe-svg": "^2.1",
+        "wpackagist-plugin/colorlib-coming-soon-maintenance":"1.1.0",
         "wpackagist-plugin/disable-comments": "*",
+        "wpackagist-plugin/safe-svg": "^2.1",
         "wpackagist-plugin/uipress-lite":"3.3.100"
     },
     "require-dev": {

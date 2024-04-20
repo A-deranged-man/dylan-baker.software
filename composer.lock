@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "49beb636be8d0742ac3acb0c8eb5b47f",
+    "content-hash": "fd43c6aef66d8342ccd310053d147ffa",
     "packages": [
         {
             "name": "blade-ui-kit/blade-heroicons",
@@ -7026,6 +7026,24 @@
                 }
             ],
             "time": "2022-03-08T17:03:00+00:00"
+        },
+        {
+            "name": "wpackagist-plugin/colorlib-coming-soon-maintenance",
+            "version": "1.1.0",
+            "source": {
+                "type": "svn",
+                "url": "https://plugins.svn.wordpress.org/colorlib-coming-soon-maintenance/",
+                "reference": "tags/1.1.0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://downloads.wordpress.org/plugin/colorlib-coming-soon-maintenance.1.1.0.zip"
+            },
+            "require": {
+                "composer/installers": "^1.0 || ^2.0"
+            },
+            "type": "wordpress-plugin",
+            "homepage": "https://wordpress.org/plugins/colorlib-coming-soon-maintenance/"
         },
         {
             "name": "wpackagist-plugin/disable-comments",
