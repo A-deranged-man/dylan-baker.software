@@ -1,0 +1,22 @@
+{
+  "publicPath": "/dist/",
+  "dev": {
+    "protocol": "http:",
+    "hostname": "localhost",
+    "hash": "",
+    "search": "",
+    "pathname": "/",
+    "path": "/",
+    "href": "http://localhost:4000/",
+    "port": 4000
+  },
+  "proxy": {
+    "protocol": "http:",
+    "hostname": "dylan-baker.test",
+    "hash": "",
+    "search": "",
+    "pathname": "/",
+    "path": "/",
+    "href": "http://dylan-baker.test/"
+  }
+}
