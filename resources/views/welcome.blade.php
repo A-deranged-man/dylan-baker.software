@@ -41,10 +41,10 @@
     />
 
     <div class="my-6 bg-gray-100 p-6">
-        <pre class="mb-6"><code class="language-blade">&lt;x-button href="#"&gt;Button&lt;/x-button&gt;</code></pre>
+        <pre class="mb-6"><code class="language-blade"><x-button href="#">Button</x-button></code></pre>
         <x-button href="#">Button</x-button>
 
-        <pre class="my-6"><code class="language-blade">&lt;x-button variant="outline" href="#"&gt;Button&lt;/x-button&gt;</code></pre>
+        <pre class="my-6"><code class="language-blade"><x-button variant="outline" href="#">Button</x-button></code></pre>
         <x-button variant="outline" href="#">Button</x-button>
     </div>
 
@@ -52,10 +52,11 @@
     <p class="my-4">The <code>radicle/modal</code> block is rendered with the <code>x-modal</code> Blade component.</p>
 
     <div class="my-6 bg-gray-100 p-6 relative">
-        <pre class="mb-6"><code class="language-blade">&lt;x-modal title="Modal Title"&gt;
-    &lt;x-slot name="button"&gt;Open modal&lt;/x-slot&gt;
+        <pre class="mb-6"><code class="language-blade">
+                <x-modal title="Modal Title">
+    <x-slot name="button">Open modal</x-slot>
     Example modal
-&lt;/x-modal&gt;</code></pre>
+</x-modal></code></pre>
 
         <x-modal title="Modal Title">
             <x-slot name="button">Open modal</x-slot>
