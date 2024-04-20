@@ -9,6 +9,13 @@ public/content/uploads/*
 public/content/cache/*
 public/dist/*
 
+# Except from dist:
+!public/dist/images/
+!public/dist/js/
+!public/dist/manifest.json
+!public/dist/hmr.json
+!public/dist/entrypoints.json
+
 # WordPress
 public/wp
 public/.htaccess
