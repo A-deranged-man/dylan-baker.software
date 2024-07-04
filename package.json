@@ -20,25 +20,25 @@
     "translate:mo": "wp i18n make-mo ./resources/lang ./resources/lang"
   },
   "devDependencies": {
-    "@playwright/test": "1.41.1",
-    "@roots/bud": "6.20.0",
-    "@roots/bud-eslint": "6.20.0",
-    "@roots/bud-preset-wordpress": "6.20.0",
-    "@roots/bud-prettier": "6.20.0",
-    "@roots/bud-sass": "^6.20.0",
-    "@roots/bud-stylelint": "6.20.0",
+    "@playwright/test": "1.44.1",
+    "@roots/bud": "6.21.0",
+    "@roots/bud-eslint": "6.21.0",
+    "@roots/bud-preset-wordpress": "6.21.0",
+    "@roots/bud-prettier": "6.21.0",
+    "@roots/bud-stylelint": "6.21.0",
+    "@roots/bud-swc": "6.21.0",
     "@roots/bud-swc": "6.20.0",
-    "@roots/eslint-config": "6.20.0",
-    "@roots/sage": "6.20.0",
+    "@roots/eslint-config": "6.21.0",
+    "@roots/sage": "6.21.0",
     "@tailwindcss/forms": "^0.5.3",
     "@types/alpinejs": "^3.7.1",
-    "@types/wordpress__block-editor": "11.5.10",
-    "@types/wordpress__blocks": "12.5.13",
-    "typescript": "5.3.3"
+    "@types/wordpress__block-editor": "11.5.14",
+    "@types/wordpress__blocks": "12.5.14",
+    "typescript": "5.4.5"
   },
   "dependencies": {
-    "@popperjs/core": "^2.11.8",
-    "@roots/wordpress-hmr": "6.20.0",
+    "@roots/wordpress-hmr": "6.21.0",
+    "alpinejs": "3.14.0"
     "alpinejs": "3.13.5",
     "bootstrap": "^5.3.3"
   }
