@@ -23,8 +23,8 @@ class App extends Composer
     public function with()
     {
         return [
-            'containerClasses' => 'max-w-5xl mx-auto',
-            'containerInnerClasses' => 'px-6',
+            'containerClasses' => 'container mx-auto',
+            'containerInnerClasses' => 'px-md-5',
             'siteName' => $this->siteName(),
         ];
     }

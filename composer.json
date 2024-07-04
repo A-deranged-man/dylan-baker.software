@@ -72,6 +72,8 @@
         "dylan-baker/ui-press-pro": "3.2.09",
         "guzzlehttp/guzzle": "^7.5",
         "johnbillion/extended-cpts": "^5.0",
+        "livewire/livewire": "^3.4",
+        "log1x/acf-composer": "^3.0",
         "log1x/acorn-disable-media-pages": "^1.0",
         "masterminds/html5": "^2.8",
         "oscarotero/env": "^2.1",
@@ -84,11 +86,11 @@
         "roots/wp-password-bcrypt": "1.1.0",
         "roots/wp-stage-switcher": "^2.2",
         "vlucas/phpdotenv": "^5.5",
-        "wpackagist-plugin/colorlib-coming-soon-maintenance":"1.1.0",
+        "wpackagist-plugin/colorlib-coming-soon-maintenance": "1.1.0",
         "wpackagist-plugin/disable-comments": "*",
-        "wpackagist-plugin/redirection":"5.4",
+        "wpackagist-plugin/redirection": "5.4",
         "wpackagist-plugin/safe-svg": "^2.1",
-        "wpackagist-plugin/uipress-lite":"3.3.100"
+        "wpackagist-plugin/uipress-lite": "3.3.100"
     },
     "require-dev": {
         "johnbillion/query-monitor": "^3.12",

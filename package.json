@@ -9,6 +9,7 @@
   },
   "type": "module",
   "scripts": {
+    "preinstall": "if [ \"$(uname)\" = \"Windows_NT\" ]; then echo 'This script cannot run on Windows. Please run it in WSL.' && exit 1; fi",
     "build": "yarn bud build production",
     "dev": "yarn bud build development",
     "translate": "npm run translate:pot && npm run translate:update",

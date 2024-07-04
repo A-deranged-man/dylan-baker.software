@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@livewire('post-list')
+
 @section('content')
     @push('styles')
         <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.7.0/styles/github.min.css">
@@ -17,18 +19,19 @@
         </style>
     @endpush
 
-    <h1 class="text-4xl font-bold mb-6 flex gap-6 items-center">
+    <h1 class="display-4 font-weight-bold mb-6 d-flex gap-6 align-items-center">
         <x-icon-radicle class="w-24 h-24" />
         <b>Welcome to Radicle</b>
     </h1>
 
-    <p class="my-6"><x-button href="https://roots.io/radicle/docs/installation/">Radicle Docs</x-button></p>
+
+    <p class="my-6"><x-button href="https://roots.io/radicle/docs/installation/" class="btn btn-primary">Radicle Docs</x-button></p>
     <p class="my-6">This route is used for demonstration purposes. It is registered from <code>routes/web.php</code> and the template is located at <code>resources/views/welcome.blade.php</code>.</p>
 
-    <h2 class="text-2xl font-bold my-6">Components</h2>
+    <h2 class="display-5 font-weight-bold my-6">Components</h2>
     <p class="my-6">Components live in the <code>resources/views/components</code> directory.</p>
 
-    <h3 class="text-xl font-bold my-4" id="buttons">Buttons</h3>
+    <h3 class="h4 font-weight-bold my-4" id="buttons">Buttons</h3>
     <p class="my-4">The <code>core/button</code> block is rendered with the <code>x-button</code> Blade component.</p>
 
     <x-table
@@ -38,25 +41,28 @@
             ['<code>size</code>', '<code>base</code>', '<code>xs</code>, <code>sm</code>, <code>base</code>, <code>lg</code>'],
             ['<code>element</code>', '<code>a</code>', '<code>a</code>, <code>button</code>'],
         ]"
+        class="table"
     />
 
-    <div class="my-6 bg-gray-100 p-6">
-        <pre class="mb-6"><code class="language-blade"><x-button href="#">Button</x-button></code></pre>
-        <x-button href="#">Button</x-button>
+    <div class="my-6 bg-light p-6">
+        <pre class="mb-6"><code class="language-blade"><x-button href="#" class="btn btn-primary">Button</x-button></code></pre>
+        <x-button href="#" class="btn btn-primary">Button</x-button>
 
-        <pre class="my-6"><code class="language-blade"><x-button variant="outline" href="#">Button</x-button></code></pre>
-        <x-button variant="outline" href="#">Button</x-button>
+        <pre class="my-6"><code class="language-blade"><x-button variant="outline" href="#" class="btn btn-outline-primary">Button</x-button></code></pre>
+        <x-button variant="outline" href="#" class="btn btn-outline-primary">Button</x-button>
     </div>
 
-    <h3 class="text-xl font-bold my-6" id="modals">Modals</h3>
+    <h3 class="h4 font-weight-bold my-6" id="modals">Modals</h3>
     <p class="my-4">The <code>radicle/modal</code> block is rendered with the <code>x-modal</code> Blade component.</p>
 
-    <div class="my-6 bg-gray-100 p-6 relative">
+    <div class="my-6 bg-light p-6 position-relative">
         <pre class="mb-6"><code class="language-blade">
                 <x-modal title="Modal Title">
     <x-slot name="button">Open modal</x-slot>
     Example modal
-</x-modal></code></pre>
+</x-modal>
+            </code>
+        </pre>
 
         <x-modal title="Modal Title">
             <x-slot name="button">Open modal</x-slot>

@@ -166,6 +166,7 @@ return [
          * Application Service Providers...
          */
         // App\Providers\ThemeServiceProvider::class,
+        Livewire\LivewireServiceProvider::class,
     ])->toArray(),
 
     /*

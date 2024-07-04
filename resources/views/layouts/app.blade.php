@@ -6,19 +6,19 @@
         @php(do_action('get_header'))
         @php(wp_head())
         @include('utils.styles')
+        @livewireStyles
     </head>
 
     <body @php(body_class())>
         @php(wp_body_open())
-
         <div id="app">
-            <a class="sr-only focus:not-sr-only" href="#main">
+            <a class="visually-hidden focus:visible" href="#main">
                 {{ __('Skip to content') }}
             </a>
 
             @include('sections.header')
 
-            <main id="main" class="max-w-5xl mx-auto">
+            <main id="main" class="container mx-auto">
                 <div class="{{ $containerInnerClasses }}">
                     @yield('content')
                 </div>
@@ -30,5 +30,6 @@
         @php(do_action('get_footer'))
         @php(wp_footer())
         @include('utils.scripts')
+        @livewireScripts
     </body>
 </html>

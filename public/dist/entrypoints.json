@@ -12,13 +12,13 @@
       "js/editor.js"
     ],
     "dependencies": [
-      "wp-data",
-      "wp-blocks",
-      "wp-hooks",
-      "wp-i18n",
       "react",
+      "wp-i18n",
+      "wp-blocks",
       "wp-block-editor",
       "wp-components",
+      "wp-data",
+      "wp-hooks",
       "wp-rich-text",
       "wp-plugins"
     ]

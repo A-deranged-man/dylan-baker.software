@@ -11,12 +11,12 @@
     "port": 4000
   },
   "proxy": {
-    "protocol": "http:",
+    "protocol": "https:",
     "hostname": "dylan-baker.test",
     "hash": "",
     "search": "",
     "pathname": "/",
     "path": "/",
-    "href": "http://dylan-baker.test/"
+    "href": "https://dylan-baker.test/"
   }
 }

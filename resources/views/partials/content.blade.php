@@ -7,6 +7,8 @@
         </h2>
 
         @include('partials.entry-meta')
+
+        <livewire:post-list />
     </header>
 
     <div class="entry-summary">
