@@ -16,7 +16,12 @@ class CheckDomainMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->getHost() === 'scott-ryves.com') {
-            return redirect('scott-ryves/index.html');
+            $pathToFile = public_path('scott-ryves/index.html');
+            if (file_exists($pathToFile)) {
+                return response()->file($pathToFile);
+            } else {
+                abort(404, 'File not found');
+            }
         }
 
         return $next($request);
