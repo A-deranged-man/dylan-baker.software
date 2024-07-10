@@ -16,7 +16,7 @@ class CheckDomainMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->getHost() === 'scott-ryves.com') {
-            return redirect('/scott-ryves/index.html');
+            return redirect('scott-ryves/index.html');
         }
 
         return $next($request);
