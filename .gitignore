@@ -1,0 +1,19 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+.fleet/
+.nova/
+.zed/
+.code/
+
+# Environment
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
