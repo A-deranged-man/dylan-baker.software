@@ -1,119 +1,206 @@
-<p align="center">
-  <a href="https://roots.io/radicle/">
-    <img alt="Radicle" src="https://cdn.roots.io/app/uploads/logo-radicle.svg" height="100">
-  </a>
-</p>
+# dylan-baker.software
 
-<p align="center">Radicle is a WordPress stack from Roots</p>
+## What this repo does
 
-<p align="center">
-  <a href="https://roots.io/radicle/">Website</a> &nbsp;&nbsp; <a href="https://roots.io/radicle/docs/installation/">Documentation</a> &nbsp;&nbsp; <a href="https://github.com/roots/radicle/releases">Releases</a> &nbsp;&nbsp; <a href="https://discourse.roots.io/c/radicle">Community</a>
-</p>
+Provides a fully dockerised Statamic CMS environment with Nginx, PHP-FPM, and Node.js containers, designed to run behind an Nginx reverse proxy in both development and production. I use it for https://dylan-baker.software
 
-## Server requirements
-
-* Your document root must be configurable (_most_ local development tools and webhosts should support this)
-* PHP >= 8.1 with the following extensions: BCMath, Ctype, Fileinfo, JSON, Mbstring, Tokenizer, XML
-* Composer
-* WP-CLI
-
-If you are using a managed WordPress host, make sure that they meet these requirements if you're wanting to deploy your Radicle projects to them.
+## Prerequisites
+- WSL/Ubuntu-based system
+- sudo privileges for the executing user (first user account created in WSL has these by default)
+- The `reverse-proxy` stack running on the same host (provides HTTPS termination and the `proxynet` Docker network)
 
 ## Getting started
 
-📝 [**View the documentation**](https://roots.io/radicle/docs/)
+1. Clone this repository into a local working directory
+2. Open your local working directory in a terminal and run `./setup.sh` to begin the setup process
+3. Enter your password when prompted
+4. Choose whether this is a **development** or **production** setup when prompted
+   - **Development**: Installs Xdebug, sets file ownership to your user (group `www-data`)
+   - **Production**: No Xdebug, sets file ownership to `www-data:www-data`
+5. Wait while host dependencies are installed, a custom image is built and containers started
+6. The Statamic installer will ask if you want to install a blank site or a Starter Kit. Choose a blank site.
+7. Choose yes when prompted to set up your first super admin user. Enter your email address, name and password (8 characters minimum, 16 recommended)
+8. A setup complete message displays once setup is complete
 
-💄 Visit the `/welcome/` route for component demos
+## Overview
 
-### Local development
+The setup.sh script automates the configuration of a complete Statamic CMS environment with Docker containers, proper permissions, and all necessary dependencies.
 
-<details>
-  <summary>📦 Trellis</summary>
-  <br>
+## What the Script Does
 
-  Run `yarn && yarn build`
+### 1. Dependency Installation
+- **Docker**: Installs the latest Docker Engine, CLI, containerd, and Docker Compose
 
-  Run `php .radicle-setup/trellis.php` to grab the latest version of Trellis and apply the necessary modifications for Radicle. After you've ran this script,
-  navigate to the Trellis directory to init and start your project:
+### 2. Development or Production Configuration
+- Prompts the user to choose development or production setup
+- **Development**: Enables Xdebug in the PHP container and uses development-friendly file permissions
+- **Production**: Disables Xdebug and uses locked-down `www-data` ownership
 
-  ```shell
-  $ php .radicle-setup/trellis.php
-  $ cd trellis/
-  $ trellis init
-  $ trellis up
-  ```
+### 3. Docker Network Setup
+- Creates a Docker network named `proxynet` if it doesn't already exist
+- This network is shared with the reverse proxy for container communication
 
-  You can remove the `.radicle-setup/` directory after you've ran the Trellis script, or if you aren't planning to use Trellis.
+### 4. User and Group Configuration
+- Ensures the `www-data` group exists with GID 33
+- Adds the current user to the `www-data` group for proper file permissions
 
-</details>
+### 5. Container Management
+- Builds and starts all Docker containers defined in `compose.yml` in detached mode
+- Creates a new Statamic site inside the PHP container at `/var/www/html`
 
-<details>
-  <summary>🐳 Lando</summary>
-  <br>
+### 6. Frontend Tooling Setup
+- Copies `package.json` and Vite config files from `config/` into `site/`
+- Installs npm packages inside the Node container
 
-  1. In `bud.config.js`: Replace `http://radicle.test` with `https://radicle.lndo.site`
-  1. Run `yarn && yarn build`
-  1. Run `lando start`
-  1. Visit `https://radicle.lndo.site/`
+### 7. Permissions
+- Runs the appropriate permissions script based on the dev/prod choice
 
-  You can run `lando login` to generate a passwordless wp-admin login URL (WordPress must first be installed)
+## Important Notes
+- After running the script, you need to **restart your terminal session** or log out and back in for group membership changes to take effect
+- **Development**: Access the site at `https://test.dylan-baker.software` (requires the reverse proxy and a hosts file entry)
+- **Production**: Access the site at `https://dylan-baker.software`
+- Direct access is also available at `http://localhost:8080` (bypasses the reverse proxy)
+- The script can be safely re-run and will skip already installed components. The Statamic installer will not overwrite an existing install, so to re-run this you must first remove the contents of the `./site/` directory (including dotfiles) and run `./setup.sh` again.
 
-</details>
+## Project Structure
 
-<details>
-  <summary>⚙️ Other</summary>
-  <br>
+```
+dylan-baker.software/
+├── config/
+│   ├── conf.d/default.conf       # Nginx site config (mounted into site container)
+│   ├── php/custom.ini            # PHP config overrides (mounted into PHP container)
+│   ├── vite/vite.config.js       # Vite config (copied into site/ during setup)
+│   ├── vite/site.js              # JS entry point (copied into site/ during setup)
+│   └── package.json              # Node dependencies (copied into site/ during setup)
+├── site/                         # Statamic site (created during setup, gitignored)
+├── compose.yml
+├── Dockerfile
+├── setup.sh
+├── permissions.sh
+└── development-permissions.sh
+```
 
-  1. In `bud.config.js`: Replace `http://radicle.test` with your local dev server URL
-  1. Run `yarn && yarn build`
-  1. Run `composer install`
-  1. Configure your local development setup to set the `public/` directory as the webroot.
-  1. Copy `.env.example` to `.env` and update the [environment variables](https://roots.io/bedrock/docs/installation/#getting-started)
+## Docker Compose
 
-</details>
+### Overview
 
-### Deploying Radicle
+`compose.yml` sets up a multi-container Statamic CMS environment using Docker Compose, consisting of an Nginx web server, a custom PHP application container, and a Node.js container for frontend tooling.
 
-<details>
-  <summary>📦 Trellis</summary>
-  <br>
+### Nginx (`site` service)
+- **Image**: Official nginx image
+- **Container Name**: `dbs-site`
+- **Port Mapping**: Exposes the application on `http://localhost:8080` (host) → `80` (container)
+- **Dependencies**: Waits for PHP service to be ready
+- **Networks**: Connects to both default and `proxynet` networks
+- **Volumes**:
+  - `./site:/var/www/html` - Mounts the Statamic site
+  - `./config/conf.d:/etc/nginx/conf.d/:ro` - Read-only Nginx configuration
+- **Restart Policy**: Automatically restarts unless manually stopped
 
-  Want to deploy with GitHub Actions? Uncomment the deploy job from `.github/workflows/deploy.yml`.
+### PHP (`php` service)
+- **Image**: Custom build from `Dockerfile`
+- **Container Name**: `dbs-php`
+- **Build Args**:
+  - `INSTALL_XDEBUG` - Set to `true` for development (defaults to `false`)
+- **Volumes**:
+  - `./config/php/custom.ini:/usr/local/etc/php/conf.d/custom.ini:ro` - PHP configuration
+  - `./site:/var/www/html` - Shared site codebase
+- **Restart Policy**: Automatically restarts unless manually stopped
 
-  Otherwise, run `trellis deploy <environment>`.
+### Node.js (`node` service)
+- **Image**: Node.js 22 Alpine
+- **Container Name**: `dbs-node`
+- **Working Directory**: `/app` (maps to `./site`)
+- **Networks**: Connects to both default and `proxynet` networks (so the reverse proxy can reach Vite's HMR server)
+- **Volumes**:
+  - `./site:/app` - Mounts the Statamic site directory
+- **Restart Policy**: Automatically restarts unless manually stopped
 
-</details>
+## Networks
 
-<details>
-  <summary>⚙️ Other</summary>
-  <br>
+- **proxynet**: External Docker network shared with the reverse proxy
+- **default**: Default Docker network for inter-container communication
 
-  You will need to make sure that your deployment process handles the following:
+## Reverse Proxy Integration
 
-  1. Run `yarn && yarn build` from the project root
-  1. Copy contents of `public/dist/` folder to server (produced from `yarn build`)
-  1. Run `composer install`
-  1. Run `wp acorn optimize`
-  1. Run `wp acorn icons:cache` (if using Blade Icons)
-  1. Run `wp login install --activate` (if wanting to use the WP-CLI login command)
+The site is designed to run behind the Nginx reverse proxy in the `reverse-proxy/` directory.
 
-</details>
+### Production (`dylan-baker.software`)
+- HTTPS traffic is proxied to `dbs-site` (the Nginx site container)
+- Assets are pre-built with `npm run build`
 
-## Places to be
+### Development (`test.dylan-baker.software`)
+- HTTPS traffic is proxied to `dbs-site` for PHP pages
+- Vite dev server requests (`@vite`, `@id`, `@fs`, `__vite_ping`, `resources/`, `node_modules/`) are proxied to `dbs-node:5173` with WebSocket upgrade support for HMR
+- The browser connects to `wss://test.dylan-baker.software:443` for Hot Module Replacement, which the reverse proxy forwards to the Vite dev server inside Docker
 
-| Path                            | Description                   |
-|---------------------------------|-------------------------------|
-| `config/post-types.php`         | Post types configuration      |
-| `config/theme.php`              | Theme setup configuration     |
-| `public/content/`               | `wp-content` directory        |
-| `storage/logs/application.log`  | App log                       |
-| `resources/scripts/editor/`     | Block editor related scripts  |
-| `resources/views/`              | Theme templates               |
+## Architecture
 
-## Support
+```
+Browser
+  │
+  ▼
+Reverse Proxy (nginx-proxy:443)
+  │
+  ├── PHP pages ──→ dbs-site:80 ──→ dbs-php:9000
+  │                     ↑                  ↑
+  │                Site Files        PHP Configuration
+  │
+  └── Vite HMR ──→ dbs-node:5173 (WebSocket upgrade)
+                        ↑
+                   Site Files (./site)
+```
 
-While we strive to help our customers in any way we can, a Radicle license doesn't cover the Roots team troubleshooting any application code issues that aren't directly related to Radicle itself.
+## Usage
 
-If you discover a bug in Radicle, please make a topic on [Roots Discourse](https://discourse.roots.io/c/radicle) with minimal reproduction instructions.
+Run `docker compose up -d` to start the complete Statamic CMS stack.
 
-If you have feature requests, questions, or feedback, please make a topic on [Roots Discourse](https://discourse.roots.io/c/radicle) or use the #radicle channel on our Discord server.
+### Vite Commands
+
+```bash
+docker compose exec node npm run dev    # Start Vite dev server (development)
+docker compose exec node npm run build  # Production build
+```
+
+## Dockerfile
+
+Dockerfile creates a custom PHP-FPM 8.4 image optimized for running Statamic CMS, with all necessary extensions and tooling pre-installed.
+
+### Base Image
+- **PHP 8.4-FPM**: Uses the official PHP 8.4 FPM (FastCGI Process Manager) image as foundation
+
+### Packages
+
+- `git` - Version control for Composer dependencies
+- `libfreetype6-dev`, `libjpeg62-turbo-dev`, `libpng-dev` - Graphics libraries for GD extension
+- `zip`, `unzip` - Archive utilities for package management
+
+### PHP Extensions
+
+### GD Image Processing
+- Configured with FreeType and JPEG support
+- Enables image manipulation and processing capabilities
+
+### BCMath
+- Provides arbitrary precision mathematics
+- Essential for complex calculations and financial operations
+
+### Exif
+- Reads EXIF metadata from image files
+- Crucial for handling image uploads and media management
+
+### Development Tools
+
+### Composer
+- Copies latest Composer from official Composer Docker image
+- Installed globally at `/usr/local/bin/composer`
+- Sets `COMPOSER_HOME` to `/root/.composer`
+- Adds Composer's global vendor binaries to system `PATH`
+
+### Statamic CLI
+- Installs Statamic Command Line Interface globally via Composer
+
+### Xdebug (Optional)
+- Conditionally installed via `INSTALL_XDEBUG` build argument
+- Configures debug mode with `host.docker.internal` as client host
+- Starts debugging with every request when enabled
