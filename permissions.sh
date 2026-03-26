@@ -5,6 +5,6 @@ cd "$SCRIPT_DIR/site" || exit
 # change owner and group to www-data user
 chown -R www-data:www-data .
 # make directories group-writable, set sticky bit
-find . -type d -exec chmod 2775 {} \;
+find . -path ./node_modules -prune -o -type d -exec chmod 2775 {} \;
 # make files group-writable
-find . -type f -exec chmod 0664 {} \;
+find . -path ./node_modules -prune -o -type f -exec chmod 0664 {} \;

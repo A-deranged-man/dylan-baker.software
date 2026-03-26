@@ -18,6 +18,7 @@ export default defineConfig({
             host: 'test.dylan-baker.software',
             protocol: 'wss',
             clientPort: 443,
+            path: '/__vite_hmr',
         },
     },
 });
