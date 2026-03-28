@@ -20,6 +20,8 @@ services:
       args:
         INSTALL_XDEBUG: ${INSTALL_XDEBUG:-false}
     container_name: dbs-php
+    extra_hosts:
+      - "host.docker.internal:${DOCKER_HOST_IP:-host-gateway}"
     volumes:
       - ./config/php/custom.ini:/usr/local/etc/php/conf.d/custom.ini:ro
       - ./site:/var/www/html

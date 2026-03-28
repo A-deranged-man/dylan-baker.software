@@ -48,6 +48,13 @@ else
   export INSTALL_XDEBUG=false
 fi
 
+# Detect Windows host IP for xDebug (WSL2 only)
+if grep -qi microsoft /proc/version 2>/dev/null; then
+  WINDOWS_HOST_IP=$(ip route show default | awk '{print $3}')
+  echo "DOCKER_HOST_IP=$WINDOWS_HOST_IP" > "$SCRIPT_DIR/.env"
+  echo "WSL2 detected. Set DOCKER_HOST_IP=$WINDOWS_HOST_IP in .env for xDebug connectivity."
+fi
+
 # Docker network setup
 if ! docker network ls | grep -q proxynet; then
   docker network create proxynet
@@ -69,7 +76,7 @@ else
 fi
 
 # Add current user to www-data group on host
-CURRENT_USER=$(whoami)
+CURRENT_USER="${SUDO_USER:-$(whoami)}"
 sudo usermod -aG www-data "$CURRENT_USER"
 
 # Build and start containers
@@ -94,7 +101,7 @@ docker compose exec node npm install
 
 # Fix permissions using the appropriate script
 if [ "$IS_DEV" = true ]; then
-  sudo bash "$SCRIPT_DIR/development-permissions.sh"
+  sudo bash "$SCRIPT_DIR/development-permissions.sh" "$CURRENT_USER"
 else
   sudo bash "$SCRIPT_DIR/permissions.sh"
 fi
