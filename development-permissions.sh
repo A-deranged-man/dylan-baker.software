@@ -3,8 +3,8 @@
 # Get the directory of this script
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
-# Determine the real user (even if running with sudo)
-USER_NAME="${SUDO_USER:-$(whoami)}"
+# Determine the real user: prefer CLI argument, then SUDO_USER, then whoami
+USER_NAME="${1:-${SUDO_USER:-$(whoami)}}"
 
 # Change to the site directory
 cd "$SCRIPT_DIR" || exit
