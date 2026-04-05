@@ -1,0 +1,5 @@
+@import "fonts.css";
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@source "../views";
+@source "../../content";

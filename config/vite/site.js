@@ -1,1 +1,1 @@
-import '../css/site.css';
+import 'resources/css/site.css';

@@ -1,0 +1,8 @@
+name: 'Dylan Baker'
+super: true
+id: 880ad911-1294-4cd3-a144-3f49d4d53d44
+password_hash: $2y$12$pxSNALwUicCYXUXgZmgcSOg6B2VyQntj2e757SDGdcPlqg/T8U30C
+preferences:
+  collections:
+    pages:
+      view: tree
