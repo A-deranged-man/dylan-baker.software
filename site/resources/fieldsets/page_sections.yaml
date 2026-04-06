@@ -1,0 +1,44 @@
+title: 'Page Sections'
+fields:
+  -
+    handle: sections
+    field:
+      buttons:
+        - h2
+        - h3
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - removeformat
+        - quote
+        - anchor
+        - image
+        - table
+        - code
+        - codeblock
+        - alignleft
+        - aligncenter
+        - alignright
+        - alignjustify
+      container: assets
+      remove_empty_nodes: false
+      type: bard
+      display: Sections
+      sets:
+        new_set_group:
+          display: 'New Set Group'
+          sets:
+            hero:
+              display: Hero
+              fields:
+                -
+                  handle: heading
+                  field:
+                    type: text
+                    display: Heading
+                -
+                  handle: tagline
+                  field:
+                    type: text
+                    display: Tagline

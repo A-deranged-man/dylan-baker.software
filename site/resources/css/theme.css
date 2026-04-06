@@ -1,0 +1,8 @@
+@import url('../fonts/NoeDisplay/NoeDisplay.css');
+@import url('../fonts/JetBrainsMono/JetBrainsMono.css');
+
+@theme {
+    --font-noe: "NoeDisplay", serif;
+    --font-jetbrains: "JetBrainsMono", ui-monospace, monospace;
+}
+

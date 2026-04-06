@@ -1,0 +1,17 @@
+{{# Hero Section - Full viewport height with background #}}
+<section class="relative min-h-screen flex items-center justify-center">
+            {{# Left Side - Heading and Tagline #}}
+            <div class="space-y-6">
+                {{ if heading }}
+                    <h1 class="font-noe md:text-8xl rotate-90 ">
+                        {{ heading }}
+                    </h1>
+                {{ /if }}
+
+                {{ if tagline }}
+                    <p class="font-jetbrains ">
+                        {{ tagline }}
+                    </p>
+                {{ /if }}
+            </div>
+</section>
