@@ -1,17 +1,23 @@
-{{# Hero Section - Full viewport height with background #}}
-<section class="relative min-h-screen flex items-center justify-center">
-            {{# Left Side - Heading and Tagline #}}
-            <div class="space-y-6">
-                {{ if heading }}
-                    <h1 class="font-noe md:text-8xl rotate-90 ">
-                        {{ heading }}
-                    </h1>
-                {{ /if }}
-
-                {{ if tagline }}
-                    <p class="font-jetbrains ">
-                        {{ tagline }}
-                    </p>
-                {{ /if }}
+<section
+    class="hero-section min-h-screen flex flex-row relative"
+    {{ if first }}data-hero-first{{ /if }}
+>
+    {{# Left column: heading and tagline #}}
+    <div class="hero-left-column flex flex-col w-[11rem] shrink-0 bg-black">
+        {{ if heading }}
+            <div class="flex-1 flex items-center justify-center">
+                <h1 class="font-noe text-6xl md:text-7xl lg:text-8xl text-sek-mint rotate-270 whitespace-nowrap">
+                    {{ heading }}
+                </h1>
             </div>
+        {{ /if }}
+    </div>
+
+    {{# Right content area: image container #}}
+    <div class="hero-content flex-1 relative overflow-hidden">
+        <div
+            class="absolute inset-0 bg-cover bg-center"
+            style="background-image: url('https://wallpaperaccess.com/full/2200497.jpg');"
+        ></div>
+    </div>
 </section>

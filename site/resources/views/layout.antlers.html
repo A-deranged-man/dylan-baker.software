@@ -5,14 +5,14 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ title ?? site:name }}</title>
-        {{ vite src="resources/js/site.js|resources/css/site.css" }}
+        {{ vite src="resources/js/site.js" }}
     </head>
-    <body class="">
+    <body class="antialiased">
         {{# Navigation #}}
         {{ partial:nav }}
 
-        {{# Main Content #}}
-        <main class="">
+        {{# Main Content - Unpoly will swap this container #}}
+        <main id="main-content" up-main data-scroll-container>
             {{ template_content }}
         </main>
     </body>

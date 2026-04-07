@@ -4,5 +4,11 @@
 @theme {
     --font-noe: "NoeDisplay", serif;
     --font-jetbrains: "JetBrainsMono", ui-monospace, monospace;
+
+    /* Custom colors */
+    --color-sek-mint: #96f6c2;
+    --color-sek-purple: #561a76;
+    --color-nav-black: #000000;
+    --color-nav-white: #ffffff;
 }
 
