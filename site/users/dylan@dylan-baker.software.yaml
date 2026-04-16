@@ -1,8 +1,0 @@
-name: 'Dylan Baker'
-super: true
-id: c2d413f6-b298-4606-bf1d-c32e976710b8
-password_hash: $2y$12$Q6lsl/5g.ImF91z9BgJCPOcMLHkEehfn49z/6vKaZjv0oGRZMhEQa
-preferences:
-  collections:
-    pages:
-      view: tree
