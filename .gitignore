@@ -35,3 +35,23 @@ npm-debug.log*
 /vendor
 Homestead.json
 Homestead.yaml
+
+# Statamic-managed content (lives in its own repo)
+site/content/
+site/resources/forms/
+site/resources/preferences.yaml
+site/resources/sites.yaml
+site/storage/forms/
+site/public/assets/
+site/.gitignore
+
+# Laravel runtime
+site/vendor/
+site/node_modules/
+site/public/build/
+site/storage/logs/
+site/storage/framework/cache/
+site/storage/framework/sessions/
+site/storage/framework/views/
+site/.env
+site/database/database.sqlite
