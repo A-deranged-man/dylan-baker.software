@@ -7,6 +7,9 @@ cd "$SCRIPT_DIR" || exit
 echo "Pulling latest changes..."
 git pull origin main
 
+echo "Updating submodules..."
+git submodule update --init --recursive --remote
+
 echo "Building production assets..."
 docker compose exec node npm run build
 
@@ -14,4 +17,3 @@ echo "Fixing permissions..."
 sudo bash "$SCRIPT_DIR/permissions.sh"
 
 echo "Deploy complete!"
-

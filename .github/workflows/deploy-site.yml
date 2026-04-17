@@ -10,6 +10,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[Statamic]')"
 
     steps:
       - name: Deploy via SSH
@@ -19,4 +20,3 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: sudo bash ~/dylan-baker.software/deploy.sh
-
