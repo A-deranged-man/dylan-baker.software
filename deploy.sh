@@ -13,6 +13,9 @@ git submodule update --init --recursive --remote
 echo "Building production assets..."
 docker compose exec node npm run build
 
+echo "Removing Vite HMR hot file..."
+rm -f "$SCRIPT_DIR/site/public/hot"
+
 echo "Fixing permissions..."
 sudo bash "$SCRIPT_DIR/permissions.sh"
 
