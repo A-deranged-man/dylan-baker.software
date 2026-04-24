@@ -85,7 +85,7 @@ docker compose up -d --build
 # Create a new Statamic site at /var/www/html inside the container
 docker compose exec -it php statamic new .
 
-# Trust all proxies — the site runs behind a reverse proxy so Laravel must
+# Trust all proxies, the site runs behind a reverse proxy so Laravel must
 # treat forwarded headers (X-Forwarded-For/Proto/Host) as trustworthy,
 # otherwise it generates http:// URLs and triggers mixed-content errors.
 cp "$SCRIPT_DIR/config/php/configure-trusted-proxies.php" "$SCRIPT_DIR/site/"

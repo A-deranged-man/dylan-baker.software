@@ -20,7 +20,7 @@ if (!file_exists($file)) {
 $contents = file_get_contents($file);
 
 if (str_contains($contents, '$middleware->trustProxies')) {
-    echo "TrustProxies is already configured — skipping.\n";
+    echo "TrustProxies is already configured - skipping.\n";
     exit(0);
 }
 
