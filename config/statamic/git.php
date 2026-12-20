@@ -77,8 +77,8 @@ return [
     'use_authenticated' => true,
 
     'user' => [
-        'name' => env('STATAMIC_GIT_USER_NAME', 'Spock'),
-        'email' => env('STATAMIC_GIT_USER_EMAIL', 'spock@example.com'),
+        'name' => env('STATAMIC_GIT_USER_NAME', 'dylan'),
+        'email' => env('STATAMIC_GIT_USER_EMAIL', 'dylan@dylan-baker.software'),
     ],
 
     /*
@@ -95,12 +95,10 @@ return [
 
     'paths' => [
         base_path('content'),
-        base_path('users'),
         resource_path('addons'),
         resource_path('blueprints'),
         resource_path('fieldsets'),
         resource_path('forms'),
-        resource_path('users'),
         resource_path('preferences.yaml'),
         resource_path('sites.yaml'),
         storage_path('forms'),
@@ -134,7 +132,10 @@ return [
 
     'commands' => [
         '{{ git }} add {{ paths }}',
-        '{{ git }} -c "user.name={{ name }}" -c "user.email={{ email }}" commit -m "{{ message }} [Statamic]"',
+        // [Statamic] marks content commits; [skip ci] makes GitHub Actions skip
+        // them, so a Control Panel save never triggers a redeploy of the server
+        // that made it.
+        '{{ git }} -c "user.name={{ name }}" -c "user.email={{ email }}" commit -m "{{ message }} [Statamic] [skip ci]"',
     ],
 
     /*
