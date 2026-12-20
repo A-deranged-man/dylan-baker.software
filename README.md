@@ -1,3 +1,6 @@
+
+<img src="logo.png" alt="Dylan Baker Software Logo" width="200"/>
+
 # dylan-baker.software
 
 ## What this repo does
