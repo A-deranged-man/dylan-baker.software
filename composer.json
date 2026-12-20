@@ -14,7 +14,7 @@
         "aerni/advanced-seo": "3.0.2",
         "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
-        "mitydigital/sitemapamic": "^3.5",
+        "mitydigital/sitemapamic": "^4.0.2",
         "statamic/cms": "*"
     },
     "require-dev": {

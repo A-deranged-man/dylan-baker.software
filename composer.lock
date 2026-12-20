@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f99b38ffcc44352679ad9999d82d1b8b",
+    "content-hash": "31478d7a7302625efe285a5df15c950d",
     "packages": [
         {
             "name": "aerni/advanced-seo",
@@ -3088,23 +3088,30 @@
         },
         {
             "name": "mitydigital/sitemapamic",
-            "version": "3.5.1",
+            "version": "4.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mitydigital/statamic-sitemapamic.git",
-                "reference": "0b7f7eb5b6a97aebd8d2c66d2569312e1705c815"
+                "reference": "b73a516d1da1a2407c675908c4689223af64f2c6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mitydigital/statamic-sitemapamic/zipball/0b7f7eb5b6a97aebd8d2c66d2569312e1705c815",
-                "reference": "0b7f7eb5b6a97aebd8d2c66d2569312e1705c815",
+                "url": "https://api.github.com/repos/mitydigital/statamic-sitemapamic/zipball/b73a516d1da1a2407c675908c4689223af64f2c6",
+                "reference": "b73a516d1da1a2407c675908c4689223af64f2c6",
                 "shasum": ""
             },
             "require": {
-                "php": "^8.2",
-                "statamic/cms": "^5.0|^6.0"
+                "statamic/cms": "^6.0"
             },
-            "type": "statamic-addon",
+            "require-dev": {
+                "laravel/pint": "^1.24",
+                "orchestra/testbench": "^10.8",
+                "pestphp/pest": "^4.7",
+                "spatie/laravel-ray": "^1.33",
+                "statamic/eloquent-driver": "^5.13",
+                "statamic/ssg": "^4.2"
+            },
+            "type": "library",
             "extra": {
                 "laravel": {
                     "providers": [
@@ -3113,7 +3120,7 @@
                 },
                 "statamic": {
                     "name": "Sitemapamic",
-                    "description": "Adds an XML sitemap to a Statamic site."
+                    "description": "A powerful and performant XML sitemap generator for Statamic."
                 }
             },
             "autoload": {
@@ -3130,17 +3137,13 @@
                     "name": "Marty Friedel"
                 }
             ],
-            "description": "An XML sitemap generator for Statamic that includes all collections and related taxonomy pages.",
-            "keywords": [
-                "Sitemap",
-                "statamic"
-            ],
+            "description": "A powerful and performant XML sitemap generator for Statamic.",
             "support": {
                 "issues": "https://github.com/mitydigital/statamic-sitemapamic/issues",
-                "source": "https://github.com/mitydigital/statamic-sitemapamic/tree/3.5.1"
+                "source": "https://github.com/mitydigital/statamic-sitemapamic/tree/4.0.2"
             },
-            "time": "2026-07-31T00:19:49+00:00",
-            "published-time": "2026-07-31T00:20:17+00:00"
+            "time": "2026-11-25T02:30:30+00:00",
+            "published-time": "2026-11-25T02:51:15+00:00"
         },
         {
             "name": "monolog/monolog",

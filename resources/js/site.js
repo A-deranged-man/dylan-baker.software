@@ -113,11 +113,23 @@ document.addEventListener('DOMContentLoaded', () => {
 // =============================================================================
 up.fragment.config.mainTargets = ['#main-content'];
 
-// Queue a new colour on click - applied atomically when new content swaps in.
+// Back/forward restores re-render `up.history.config.restoreTargets`, which
+// defaults to ['body'] - NOT the main target. Without this, a restore swaps the
+// whole <body>, the inserted handler below never sees #main-content, and the
+// site is never re-initialised (no Locomotive, no partial JS, [data-anim]
+// elements stay at opacity 0).
+up.history.config.restoreTargets = [':main'];
+
+// Queue a new colour on navigation - applied atomically when new content swaps in.
+// up:link:follow covers clicks, up:location:restore covers back/forward.
 up.on('up:link:follow', () => randomiseThemeColour());
+up.on('up:location:restore', () => randomiseThemeColour());
 
 up.on('up:fragment:inserted', (event) => {
-    if (!event.target.matches('#main-content')) return;
+    // Re-init whenever the main container is swapped, whether it is the
+    // inserted fragment itself or inside it (e.g. a full-body swap).
+    const fragment = event.target;
+    if (!fragment.matches('#main-content') && !fragment.querySelector('#main-content')) return;
     requestAnimationFrame(() => {
         applyPendingColour();
         destroySite();
