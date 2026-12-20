@@ -10,13 +10,12 @@
         "laravel"
     ],
     "require": {
-        "php": "^8.3",
+        "php": "^8.5",
         "aerni/advanced-seo": "3.0.2",
         "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
         "mitydigital/sitemapamic": "^3.5",
-        "statamic/cms": "6.15.0",
-        "webstronauts/unpoly": "^3.0"
+        "statamic/cms": "*"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
