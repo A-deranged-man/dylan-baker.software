@@ -1,32 +1,53 @@
-*.log
+# OS / editor junk
 .DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment & secrets
 .env
 .env.backup
 .env.production
+/auth.json
+
+# Editor & tooling config
 .phpactor.json
-.phpunit.result.cache
 /.codex
 /.cursor/
 /.idea
 /.nova
-/.phpunit.cache
 /.vscode
 /.zed
-/auth.json
+/.claude
+/CLAUDE.md
+_ide_helper.php
+
+# Test caches
+.phpunit.result.cache
+/.phpunit.cache
+
+# Dependencies
 /node_modules
+/vendor
+
+# Build output & generated public assets
 /public/build
-/public/fonts-manifest.dev.json
 /public/hot
 /public/static
 /public/storage
+/public/fonts-manifest.dev.json
+public/vendor/
 /public/vendor/statamic
+
+# Runtime storage
 /storage/*.key
 /storage/pail
-/vendor
-_ide_helper.php
+
+# Legacy Homestead config
 Homestead.json
 Homestead.yaml
-Thumbs.db
-public/vendor/
-/.claude
-/CLAUDE.md
+
+# Statamic users
+/users/*
+!/users/.gitkeep
