@@ -1,0 +1,12 @@
+site_name: 'Dylan Baker Software'
+separator: '|'
+favicon_svg: favicons/favicon.svg
+site_json_ld_type: person
+use_breadcrumbs: false
+person_name: 'Dylan Baker'
+noindex: false
+og_image: social_images/screenshot-2026-04-25-042212.png
+twitter_card: summary_large_image
+twitter_handle: A_deranged_man
+fathom_spa: false
+cloudflare_beacon_token: a0311d0a8bb2433988f196262c07ecd0
