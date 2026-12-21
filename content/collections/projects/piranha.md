@@ -5,10 +5,10 @@ title: Piranha
 image:
   - piranha-landing-logo.svg
 image_background_fill_colour: '#051a2d'
-in_development: on-hold
+in_development: finished
 excerpt: 'Piranha is a talent analytics and social media management platform built to help agencies and creators track performance across multiple accounts and platforms in a single dashboard.'
 updated_by: c2d413f6-b298-4606-bf1d-c32e976710b8
-updated_at: 1777086101
+updated_at: 1797869188
 seo_title: '@default'
 seo_description: '@default'
 seo_og_title: '@default'
