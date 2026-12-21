@@ -6,7 +6,7 @@ image:
   - dylan-baker-logo-compressed.svg
 image_background_fill_colour: '#828282'
 site_url: 'https://dylan-baker.software'
-in_development: finished
+in_development: active
 excerpt: 'dylan-baker.software is my CMS-driven personal portfolio site built as a fully containerised Statamic application, designed around a clean separation between application code, infrastructure, and deployment concerns.'
 seo_title: '@default'
 seo_description: '@default'
@@ -21,7 +21,7 @@ seo_nosnippet: '@default'
 seo_noimageindex: '@default'
 seo_json_ld: '@default'
 updated_by: c2d413f6-b298-4606-bf1d-c32e976710b8
-updated_at: 1797868977
+updated_at: 1797869180
 ---
 The project is split into three main public-facing components:
 
