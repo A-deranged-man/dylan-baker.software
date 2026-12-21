@@ -40,6 +40,14 @@ function applyPendingColour() {
 let locoScroll = null;
 /** @type {Array<{ destroy: () => void }>} */
 let loadedPartials = [];
+
+// Lazy loaders for partial CSS, keyed by file path. nav.css is excluded because
+// it is imported statically above: the nav is on every page and must be styled
+// on first paint. Add any other always-loaded partial CSS to the exclusions.
+const partialStyles = import.meta.glob([
+    '../css/partials/*.css',
+    '!../css/partials/nav.css',
+]);
 // =============================================================================
 // Partial Loader
 // =============================================================================
@@ -56,8 +64,8 @@ async function loadPartials() {
         if (!name || seen.has(name)) continue;
         seen.add(name);
 
-        // Load partial CSS (silently ignored if none exists)
-        import(`../css/partials/${name}.css`).catch(() => {});
+        // Load partial CSS, if this partial has any
+        partialStyles[`../css/partials/${name}.css`]?.();
 
         try {
             const mod = await import(`./partials/${name}.js`);
