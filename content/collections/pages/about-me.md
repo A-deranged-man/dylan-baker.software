@@ -11,7 +11,7 @@ sections:
         type: profile
         heading: 'About me'
         content: |-
-          Hi, I’m Dylan, a full-stack software engineer based in Dundee, currently plotting a move to Cork or Dublin.
+          Hi, I’m Dylan, a full-stack software engineer based in Dundee.
 
           I’ve been building things since 2014, usually by running straight-on at problems that don’t come with clean instructions. I enjoy the chaos at the start of a new project, the bit where nothing quite fits yet, and you have to figure out what the system should be before you can build it. That process of untangling complexity and turning it into something solid is what keeps me hooked.
 
@@ -30,7 +30,7 @@ sections:
 author: c2d413f6-b298-4606-bf1d-c32e976710b8
 template: default
 updated_by: c2d413f6-b298-4606-bf1d-c32e976710b8
-updated_at: 1777086489
+updated_at: 1797815496
 seo_title: '@default'
 seo_description: '@default'
 seo_og_title: '@default'
