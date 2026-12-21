@@ -21,26 +21,22 @@ seo_nosnippet: '@default'
 seo_noimageindex: '@default'
 seo_json_ld: '@default'
 updated_by: c2d413f6-b298-4606-bf1d-c32e976710b8
-updated_at: 1777086084
+updated_at: 1797868977
 ---
-The project is split into two main public-facing components:
+The project is split into three main public-facing components:
 
-- a Statamic application template repository containing the full site source code with secrets removed ([Statamic-Docker-Template](https://github.com/A-deranged-man/Statamic-Docker-Template))
+- The platform repo containing configuration for the sites Docker images: ([DBS Laravel Platform](https://github.com/A-deranged-man/dbs-laravel-platform))
 
-- a reverse proxy template repository containing the production-grade Nginx + TLS + routing configuration with sensitive configuration stripped out ([Reverse-Proxy-Template](https://github.com/A-deranged-man/Reverse-Proxy-Template))
+- The site repo itself, containing all of the code and content, using Statamic's git integration: ([dylan-baker.software (repo)](https://github.com/A-deranged-man/dylan-baker.software))
 
-These templates are derived from my production setup but sanitised so they can be shared safely without exposing certificates, environment secrets, or live infrastructure details. In production, these are two repos combined under a single deployment structure, but for open-source purposes they are deliberately separated to keep the system reusable and safe to inspect.
+- A reverse proxy template repository containing the production-grade Nginx + TLS + routing configuration with sensitive configuration stripped out ([DBS Reverse Proxy](https://github.com/A-deranged-man/dbs-reverse-proxy-template))
 
-The site itself is built using Laravel 13 with Statamic v5, running on PHP 8.4-FPM with a flat-file content model. Content is managed through Statamic collections and Bard-based page builder sections, allowing pages to be composed from dynamically resolved Antlers partials rather than static templates. The frontend is powered by Vite with Tailwind CSS, Unpoly, Locomotive Scroll and GSAP.
+The site itself is built using Laravel 13 with Statamic v6, running on PHP 8.5-FPM with a flat-file content model. Content is managed through Statamic collections and Bard-based page builder sections, allowing pages to be composed from dynamically resolved Antlers partials rather than static templates. The front-end is powered by Vite with Tailwind CSS, Unpoly, Locomotive Scroll and GSAP.
 
 A key architectural decision in this system is the strict separation between application and infrastructure. The Statamic application runs inside a containerised environment with Nginx, PHP-FPM, and a Node-based Vite dev server, all connected through a shared Docker network. This is intentionally decoupled from the reverse proxy layer, which lives in a separate repository and is responsible for TLS termination, domain routing, certificate management, and environment isolation between production and staging domains.
 
-The reverse proxy handles HTTPS enforcement via Certbot with Cloudflare DNS validation, global security and caching headers, and routing rules for multiple services and subdomains. In development mode it also supports Vite HMR over WebSockets, forwarding hot module replacement traffic through secure proxy rules so that live frontend updates work correctly behind TLS.
+The reverse proxy handles HTTPS enforcement via Certbot with Cloudflare DNS validation, global security and caching headers, and routing rules for multiple services and subdomains. In development mode it also supports Vite HMR over Web-sockets, forwarding hot module replacement traffic through secure proxy rules so that live front-end updates work correctly behind TLS.
 
-On the application side, I built a Statamic-driven page builder system where Bard sections map directly to Antlers partials. This allows content editors to construct pages from reusable components while preserving a structured, component-based frontend architecture. I also implemented custom Statamic tags for secure inline SVG rendering and dynamic generation of complex UI elements such as the animated hero section.
+On the application side, I built a Statamic-driven page builder system where Bard sections map directly to Antlers partials. This allows content editors to construct pages from reusable components while preserving a structured, component-based front-end architecture. I also implemented custom Statamic tags for secure inline SVG rendering and dynamic generation of complex UI elements such as the animated hero section.
 
-The frontend layer combines Unpoly for partial navigation, GSAP and ScrollTrigger for scroll-driven animation, and Locomotive Scroll for smooth scrolling and pinned section behaviour. A custom partial loading system dynamically imports JavaScript modules and scoped CSS per section, with lifecycle hooks that initialise and clean up behaviour on navigation transitions.
-
-A notable system-level feature is the theme colour orchestration layer, where navigation events trigger controlled palette changes that are synchronised with Unpoly’s fragment lifecycle, ensuring seamless transitions without visual flicker between page loads.
-
-Overall, the project is not just a portfolio site, but a fully containerised, infrastructure-aware application that blends CMS-driven content management, modular frontend architecture, and production-grade deployment design into a single system.
+The front-end layer combines Unpoly for partial navigation, GSAP and ScrollTrigger for scroll-driven animation, and Locomotive Scroll for smooth scrolling and pinned section behaviour. My custom partial loading system dynamically imports JavaScript modules and scoped CSS per section, with lifecycle hooks that initialise and clean up behaviour on navigation transitions.
